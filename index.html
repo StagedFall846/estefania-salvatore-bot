@@ -50,7 +50,7 @@
       </div>
     </section>
 
-    <!-- Controles inferiores: Audio, D-Pad, Reposo y Ajustes -->
+    <!-- Controles inferiores: Audio, D-Pad 8 direcciones, Reposo y Ajustes -->
     <footer class="controls-footer">
       <div class="side-controls">
         <button class="icon-btn active" id="speakerBtn" title="Audio entrante">🔊</button>
@@ -58,11 +58,15 @@
       </div>
 
       <div class="dpad">
+        <button class="dpad-btn up-left" data-cmd="FORWARD_LEFT">↖</button>
         <button class="dpad-btn up" data-cmd="FORWARD">▲</button>
+        <button class="dpad-btn up-right" data-cmd="FORWARD_RIGHT">↗</button>
         <button class="dpad-btn left" data-cmd="LEFT">◀</button>
         <div class="dpad-center"></div>
         <button class="dpad-btn right" data-cmd="RIGHT">▶</button>
+        <button class="dpad-btn down-left" data-cmd="BACKWARD_LEFT">↙</button>
         <button class="dpad-btn down" data-cmd="BACKWARD">▼</button>
+        <button class="dpad-btn down-right" data-cmd="BACKWARD_RIGHT">↘</button>
       </div>
 
       <div class="side-controls">
