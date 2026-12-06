@@ -1,102 +1,74 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" translate="no">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Estefania Salvatore // Link</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <title>Estefania Salvatore — Control Telepresencia</title>
   <link rel="stylesheet" href="style.css" />
-  <!-- Librería WebRTC PeerJS para video, audio y datos en tiempo real -->
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 </head>
 <body>
   <div class="app-frame">
-    <!-- Encabezado Cortana -->
-    <header class="hud-header">
-      <div class="cortana-ring" id="statusRing">
-        <div class="ring-inner"></div>
+    <!-- Barra superior -->
+    <header class="top-bar">
+      <div class="brand-group">
+        <div class="status-ring" id="statusRing"></div>
+        <div>
+          <h1>Estefania Salvatore</h1>
+          <span class="sub-status" id="connectionStatus">INICIALIZANDO...</span>
+        </div>
       </div>
-      <div class="title-block">
-        <h1>Estefania <span>Salvatore</span></h1>
-        <p class="status-text" id="connectionStatus">ENLACE EN ESPERA</p>
-      </div>
-      <button class="mode-pill" id="toggleModeBtn" title="Cambiar entre Control y Simulador Robot">
-        MODO: CONTROL
-      </button>
+      <button class="mode-pill" id="toggleModeBtn">MODO: CONTROL</button>
     </header>
 
-    <!-- Visor principal: Video en Modo Control / Pantalla OLED simulada en Modo Robot -->
-    <section class="visor-container">
-      <div class="bracket top-left"></div>
-      <div class="bracket top-right"></div>
-      <div class="bracket bottom-left"></div>
-      <div class="bracket bottom-right"></div>
+    <!-- Visor principal de cámara / Pantalla OLED del Robot -->
+    <main class="visor-container">
+      <div class="hud-corner top-left"></div>
+      <div class="hud-corner top-right"></div>
+      <div class="hud-corner bottom-left"></div>
+      <div class="hud-corner bottom-right"></div>
 
-      <!-- Video en vivo -->
       <video id="remoteVideo" autoplay playsinline></video>
-      <video id="localVideo" autoplay playsinline muted class="hidden"></video>
 
-      <!-- Mira holográfica central -->
-      <div class="reticle" id="hudReticle"></div>
-
-      <!-- Pantalla OLED simulada (visible cuando abres en Modo Robot) -->
       <div class="oled-simulator hidden" id="oledSimulator">
         <div class="oled-screen">
-          <div class="oled-face" id="oledFaceDisplay">•_•</div>
+          <div class="oled-face" id="oledFaceDisplay"></div>
           <div class="oled-telemetry">
             <span id="motorStateLabel">MOTORES: STOP</span>
             <span id="pwmStateLabel">PWM: 70%</span>
           </div>
         </div>
-        <p class="robot-id-tag">CÓDIGO DE SALA: <strong id="myRoomCode">...</strong></p>
+        <p class="room-code-tag">CÓDIGO DE SALA: <strong id="myRoomCode">...</strong></p>
       </div>
-    </section>
+    </main>
 
-    <!-- Panel de Expresiones -->
+    <!-- Panel de Expresiones OLED -->
     <section class="expressions-panel">
-      <div class="section-label">EXPRESIONES</div>
-      <div class="expressions-grid">
-        <button class="holo-circle-btn active" data-face="^_^">^_^</button>
-        <button class="holo-circle-btn" data-face="•_•">•_•</button>
-        <button class="holo-circle-btn" data-face="uwu">uwu</button>
-        <button class="holo-circle-btn" data-face="o_O">o_O</button>
-        <button class="holo-circle-btn" data-face=">_<">&gt;_&lt;</button>
-        <button class="holo-circle-btn" data-face="zZz">zZz</button>
+      <span class="panel-title">EXPRESIONES</span>
+      <div class="expressions-grid" id="expressionsGrid">
+        <!-- Se llenan automáticamente desde app.js -->
       </div>
     </section>
 
-    <!-- Controles inferiores (Acomodo J.A.R.V.I.S.) -->
-    <footer class="controls-deck">
-      <!-- Columna izquierda: Audio salida y Micrófono -->
-      <div class="side-controls left">
-        <button class="square-holo-btn active" id="speakerBtn" title="Silenciar / Activar audio entrante">
-          🔊
-        </button>
-        <button class="corner-holo-btn active" id="micBtn" title="Silenciar / Activar micrófono">
-          🎙️
-        </button>
+    <!-- Controles inferiores: Audio, D-Pad, Reposo y Ajustes -->
+    <footer class="controls-footer">
+      <div class="side-controls">
+        <button class="icon-btn active" id="speakerBtn" title="Audio entrante">🔊</button>
+        <button class="icon-btn active" id="micBtn" title="Micrófono">🎙️</button>
       </div>
 
-      <!-- Centro: D-Pad direccional -->
-      <div class="dpad-cluster">
+      <div class="dpad">
         <button class="dpad-btn up" data-cmd="FORWARD">▲</button>
         <button class="dpad-btn left" data-cmd="LEFT">◀</button>
-        <div class="dpad-core"></div>
+        <div class="dpad-center"></div>
         <button class="dpad-btn right" data-cmd="RIGHT">▶</button>
         <button class="dpad-btn down" data-cmd="BACKWARD">▼</button>
       </div>
 
-      <!-- Columna derecha: Switches rápidos y Configuración -->
-      <div class="side-controls right">
-        <div class="mini-switches">
-          <button class="toggle-chip active" id="camSwitchBtn" title="Encender/Apagar cámara">CAM</button>
-          <button class="toggle-chip" id="sleepSwitchBtn" title="Modo Reposo">zZz</button>
-        </div>
-        <button class="corner-holo-btn" id="settingsBtn" title="Configuración del enlace">
-          ⚙️
-        </button>
+      <div class="side-controls">
+        <button class="pill-mini active" id="camSwitchBtn">CAM</button>
+        <button class="pill-mini" id="sleepSwitchBtn" title="Modo Reposo">zZz</button>
+        <button class="icon-btn" id="settingsBtn" title="Configuración">⚙️</button>
       </div>
     </footer>
   </div>
@@ -105,28 +77,30 @@
   <div class="modal-backdrop hidden" id="settingsModal">
     <div class="modal-card">
       <div class="modal-header">
-        <h2>PARÁMETROS DE ENLACE</h2>
+        <h2>Ajustes & Enlace</h2>
         <button class="close-btn" id="closeSettingsBtn">✕</button>
       </div>
 
       <div class="modal-body">
         <div class="control-group">
-          <label for="roomInput">Código de Sala del Robot:</label>
+          <label for="roomInput">Código de sala del Robot</label>
           <div class="input-row">
-            <input type="text" id="roomInput" placeholder="Ej. estefania-bot" />
+            <input type="text" id="roomInput" placeholder="ej. salvatore-482" />
             <button class="action-btn" id="connectBtn">CONECTAR</button>
           </div>
-          <small class="hint" id="myPeerHint">Tu ID actual: generando...</small>
+          <small class="hint-text" id="myPeerHint">Tu ID actual: generando...</small>
         </div>
 
         <div class="control-group">
-          <label for="pwmSlider">Velocidad de Motores (PWM): <span id="pwmValue">70%</span></label>
-          <input type="range" id="pwmSlider" min="30" max="100" value="70" />
+          <div class="row-between">
+            <label for="pwmSlider">Velocidad Motores (PWM)</label>
+            <span class="cyan-badge" id="pwmValue">70%</span>
+          </div>
+          <input type="range" id="pwmSlider" min="20" max="100" value="70" />
         </div>
 
-
         <div class="telemetry-box">
-          <div>Estado: <span id="modalStatus">Desconectado</span></div>
+          <div>Estado WebRTC: <span id="modalStatus">Listo</span></div>
           <div>Último comando: <span id="lastCmdLog">Ninguno</span></div>
         </div>
       </div>
