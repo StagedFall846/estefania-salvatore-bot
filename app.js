@@ -30,74 +30,50 @@ const lastCmdLog = document.getElementById('lastCmdLog');
 
 // Catálogo de expresiones OLED (7 principales + reposo)
 const FACES = {
-  joy_eyes: {
-    label: 'Alegre',
-    svg: `<svg viewBox="0 0 120 60">
-      <polyline points="26,18 42,25 26,32" stroke="#38e8ff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-      <polyline points="94,18 78,25 94,32" stroke="#38e8ff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M51 35 Q60 47 69 35 Z" fill="#38e8ff"/>
-    </svg>`
-  },
-  cute_smile: {
-    label: 'Tierna',
-    svg: `<svg viewBox="0 0 120 60">
-      <rect x="31" y="16" width="7" height="14" rx="3.5" fill="#38e8ff"/>
-      <rect x="82" y="16" width="7" height="14" rx="3.5" fill="#38e8ff"/>
-      <path d="M51 35 Q60 47 69 35 Z" fill="#38e8ff"/>
-    </svg>`
-  },
-  sad: {
-    label: 'Triste',
-    svg: `<svg viewBox="0 0 120 60">
-      <rect x="31" y="18" width="7" height="13" rx="3.5" fill="#38e8ff"/>
-      <rect x="82" y="18" width="7" height="13" rx="3.5" fill="#38e8ff"/>
-      <path d="M51 43 Q60 33 69 43" stroke="#38e8ff" stroke-width="4" fill="none" stroke-linecap="round"/>
-    </svg>`
-  },
-  surprised: {
-    label: 'Asombro',
-    svg: `<svg viewBox="0 0 120 60">
-      <circle cx="35" cy="24" r="6.5" fill="#38e8ff"/>
-      <circle cx="85" cy="24" r="6.5" fill="#38e8ff"/>
-      <path d="M53 41 A7 7 0 0 1 67 41 Z" fill="#38e8ff"/>
-    </svg>`
-  },
-  love: {
-    label: 'Amor',
-    svg: `<svg viewBox="0 0 120 60">
-      <path d="M35 32 C24 23 26 14 35 20 C44 14 46 23 35 32 Z" fill="#38e8ff"/>
-      <path d="M85 32 C74 23 76 14 85 20 C94 14 96 23 85 32 Z" fill="#38e8ff"/>
-      <path d="M52 37 Q60 47 68 37 Z" fill="#38e8ff"/>
-    </svg>`
-  },
-  question: {
-    label: 'Duda',
-    svg: `<svg viewBox="0 0 120 60">
-      <path d="M51 21 C51 13 69 13 69 22 C69 28 60 29 60 35" stroke="#38e8ff" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-      <circle cx="60" cy="44" r="3" fill="#38e8ff"/>
-    </svg>`
-  },
-  fire_flirt: {
-    label: 'Coqueta',
-    svg: `<svg viewBox="0 0 120 60">
-      <path d="M35 11 C41 18 45 23 43 30 C41 35 31 35 29 30 C27 24 31 20 33 17 C33 21 36 22 36 18 C36 15 35 13 35 11 Z" fill="#ff7b38"/>
-      <path d="M35 20 C38 24 39 27 38 30 C37 32 33 32 32 30 C31 27 33 24 35 20 Z" fill="#ffd938"/>
-      <path d="M85 11 C91 18 95 23 93 30 C91 35 81 35 79 30 C77 24 81 20 83 17 C83 21 86 22 86 18 C86 15 85 13 85 11 Z" fill="#ff7b38"/>
-      <path d="M85 20 C88 24 89 27 88 30 C87 32 83 32 82 30 C81 27 83 24 85 20 Z" fill="#ffd938"/>
-      <path d="M49 38 Q62 48 73 35" stroke="#38e8ff" stroke-width="4" fill="none" stroke-linecap="round"/>
-    </svg>`
-  },
-  sleep: {
-    label: 'Reposo',
-    svg: `<svg viewBox="0 0 120 60">
-      <path d="M25 27 Q35 34 45 27" stroke="#38e8ff" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <path d="M75 27 Q85 34 95 27" stroke="#38e8ff" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <text x="54" y="45" fill="#38e8ff" font-size="15" font-weight="bold" font-family="monospace">zZz</text>
-    </svg>`
-  }
+  joy_eyes: `<svg viewBox="0 0 120 60">
+    <polyline points="26,18 42,25 26,32" stroke="#38e8ff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="94,18 78,25 94,32" stroke="#38e8ff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M51 35 Q60 47 69 35 Z" fill="#38e8ff"/>
+  </svg>`,
+  cute_smile: `<svg viewBox="0 0 120 60">
+    <rect x="31" y="16" width="7.5" height="14" rx="3.7" fill="#38e8ff"/>
+    <rect x="81.5" y="16" width="7.5" height="14" rx="3.7" fill="#38e8ff"/>
+    <path d="M51 35 Q60 47 69 35 Z" fill="#38e8ff"/>
+  </svg>`,
+  sad: `<svg viewBox="0 0 120 60">
+    <rect x="31" y="18" width="7.5" height="13" rx="3.7" fill="#38e8ff"/>
+    <rect x="81.5" y="18" width="7.5" height="13" rx="3.7" fill="#38e8ff"/>
+    <path d="M51 43 Q60 33 69 43" stroke="#38e8ff" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+  </svg>`,
+  surprised: `<svg viewBox="0 0 120 60">
+    <circle cx="35" cy="24" r="7" fill="#38e8ff"/>
+    <circle cx="85" cy="24" r="7" fill="#38e8ff"/>
+    <path d="M53 41 A7 7 0 0 1 67 41 Z" fill="#38e8ff"/>
+  </svg>`,
+  love: `<svg viewBox="0 0 120 60">
+    <path d="M35 32 C24 23 26 14 35 20 C44 14 46 23 35 32 Z" fill="#38e8ff"/>
+    <path d="M85 32 C74 23 76 14 85 20 C94 14 96 23 85 32 Z" fill="#38e8ff"/>
+    <path d="M52 37 Q60 47 68 37 Z" fill="#38e8ff"/>
+  </svg>`,
+  question: `<svg viewBox="0 0 120 60">
+    <path d="M51 20 C51 11 69 11 69 21 C69 27 60 28 60 35" stroke="#38e8ff" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="60" cy="44" r="3.5" fill="#38e8ff"/>
+  </svg>`,
+  fire_flirt: `<svg viewBox="0 0 120 60">
+    <path d="M35 10 C41 18 45 23 43 30 C41 35 31 35 29 30 C27 24 31 20 33 17 C33 21 36 22 36 18 C36 15 35 13 35 10 Z" fill="#ff7b38"/>
+    <path d="M35 19 C38 23 39 27 38 30 C37 32 33 32 32 30 C31 27 33 23 35 19 Z" fill="#ffd938"/>
+    <path d="M85 10 C91 18 95 23 93 30 C91 35 81 35 79 30 C77 24 81 20 83 17 C83 21 86 22 86 18 C86 15 85 13 85 10 Z" fill="#ff7b38"/>
+    <path d="M85 19 C88 23 89 27 88 30 C87 32 83 32 82 30 C81 27 83 23 85 19 Z" fill="#ffd938"/>
+    <path d="M49 38 Q62 48 73 35" stroke="#38e8ff" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+  </svg>`,
+  sleep: `<svg viewBox="0 0 120 60">
+    <path d="M25 27 Q35 34 45 27" stroke="#38e8ff" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    <path d="M75 27 Q85 34 95 27" stroke="#38e8ff" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    <text x="54" y="45" fill="#38e8ff" font-size="15" font-weight="bold" font-family="monospace">zZz</text>
+  </svg>`
 };
 
-// Renderizar las 7 expresiones seleccionadas en el panel
+// Renderizar los 7 botones circulares sin texto
 function renderExpressionButtons() {
   if (!expressionsGrid) return;
   const gridKeys = [
@@ -107,11 +83,10 @@ function renderExpressionButtons() {
 
   expressionsGrid.innerHTML = '';
   gridKeys.forEach((key, idx) => {
-    const item = FACES[key];
     const btn = document.createElement('button');
     btn.className = 'holo-circle-btn' + (idx === 0 ? ' active' : '');
     btn.dataset.face = key;
-    btn.innerHTML = `${item.svg}<span>${item.label}</span>`;
+    btn.innerHTML = FACES[key];
     btn.addEventListener('click', () => {
       document.querySelectorAll('.holo-circle-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
@@ -126,8 +101,7 @@ function renderExpressionButtons() {
 
 function setFaceDisplay(faceKey) {
   if (!oledFaceDisplay) return;
-  const faceObj = FACES[faceKey] || FACES.joy_eyes;
-  oledFaceDisplay.innerHTML = faceObj.svg;
+  oledFaceDisplay.innerHTML = FACES[faceKey] || FACES.joy_eyes;
 }
 
 // Estado de la aplicación
